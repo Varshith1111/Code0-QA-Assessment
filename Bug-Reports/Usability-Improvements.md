@@ -9,7 +9,7 @@
 
 | ID | Title | Severity | Priority | Reproducibility | Related TC | Status | Evidence |
 | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :--- |
-| `UI-001` | Chat Markdown Table Column Overflow Pushes Details Off-Screen | Medium | P2 | Always (100%) | `TC-30`, `TC-08`, `TC-09` | Open | [UI-001_Table_Column_Overflow.png](../Evidence/Bug-Reproduction-Screenshots/UI-001_Table_Column_Overflow.png) |
+| `UI-001` | [BUG-002: Chat Markdown Table Column Overflow Pushes Details Off-Screen](./BUG-002-Markdown-Table-Horizontal-Overflow.md) | Medium | P2 | Always (100%) | `TC-30`, `TC-08`, `TC-09` | Open | [UI-001_Table_Column_Overflow.png](../Evidence/Bug-Reproduction-Screenshots/UI-001_Table_Column_Overflow.png) |
 | `UI-002` | Duplicate Unqualified `index.js` Labels in Functions Trace View | Low | P3 | Always (100%) | `TC-12` | Open | [UI-002_Duplicate_IndexJS_Labels.png](../Evidence/Bug-Reproduction-Screenshots/UI-002_Duplicate_IndexJS_Labels.png) |
 
 ---

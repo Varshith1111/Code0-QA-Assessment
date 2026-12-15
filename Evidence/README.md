@@ -1,6 +1,6 @@
 # Evidence Management Guide — Code0 (`frigga.code0`) QA Assessment
 
-> **Current Evidence Count:** `0` screenshots captured (awaiting manual test execution).  
+> **Current Evidence Count:** `47` screenshots captured (`3` Authentication, `4` Bug Reproduction, `24` Functional Testing, `4` Installation, `5` Regression Testing, `7` Repository Exploration).  
 > **Policy:** **Never create fake or placeholder screenshots.** Save only genuine screenshots taken during your actual manual test runs on VS Code with Code0 (`frigga.code0 v2.3.2`).
 
 ---

@@ -15,7 +15,7 @@ A structured manual Quality Assurance (QA) assessment of **Code0 (CodeZero AI ID
 | **Extension ID** | `frigga.code0` |
 | **Installed Version** | `2.3.2` (Build `50`) |
 | **Marketplace URL** | https://marketplace.visualstudio.com/items?itemName=frigga.code0 |
-| **Current QA Status** | **Executed — `33 / 35` Covered (`94.3%`): `28` Passed, `2` Failed (`BUG-001`, `UI-001`), `3` Blocked (`50/50` OpenRouter Quota), `2` Not Executed** |
+| **Current QA Status** | **Completed — `35 / 35` Executed (`100.0%`): `30` Passed, `3` Failed (`BUG-001`, `BUG-002`, `BUG-003`), `2` Blocked (`50/50` OpenRouter Quota), `0` Not Executed** |
 
 ---
 
@@ -37,15 +37,20 @@ Code0-QA-Assessment/
 ├── .gitignore                                 # Excludes temp files, Office locks, secrets, and OS clutter
 ├── Documentation/
 │   ├── Environment-Setup.md                   # Verified OS, VS Code, Git, Code0, and auth setup guide
-│   └── Code0-Usage-Reflection.md              # 5-part reflection log (planned prompts + verification steps)
+│   ├── Testing-Approach.md                    # QA methodology, verification standard, and defect policy
+│   ├── Code0-Usage-Reflection.md              # 5 real investigation examples with verification & notes
+│   └── Final-QA-Report.md                     # Complete 12-section Final QA Report
 ├── Test-Cases/
 │   ├── Code0-Test-Cases.xlsx                  # 35 manual test cases + formula-driven Coverage Matrix
 │   └── Scenario-Coverage-Matrix.md            # Markdown mirror of coverage formulas & category counts
 ├── Bug-Reports/
 │   ├── Bug-Report-Template.md                 # Standardized bug template + severity/priority guide
-│   ├── Confirmed-Defects.md                   # Confirmed defects log (0 recorded until verified)
-│   ├── Usability-Improvements.md              # Usability enhancement log (0 recorded until verified)
-│   └── Feature-Requests.md                    # Feature request log (0 recorded until verified)
+│   ├── BUG-001-Incorrect-Source-Code-Line-References.md  # Individual bug report for TC-23
+│   ├── BUG-002-Markdown-Table-Horizontal-Overflow.md     # Individual bug report for TC-30
+│   ├── BUG-003-Model-Switch-Runaway-Tool-Loop.md         # Individual bug report for TC-22
+│   ├── Confirmed-Defects.md                   # Confirmed defects log
+│   ├── Usability-Improvements.md              # Usability improvement log (UI-001, UI-002)
+│   └── Feature-Requests.md                    # Feature request log (0 recorded)
 ├── Evidence/
 │   ├── README.md                              # Screenshot naming rules and evidence checklist
 │   ├── Installation-Screenshots/              # Evidence for Installation & Configuration tests
@@ -60,10 +65,10 @@ Code0-QA-Assessment/
 
 ---
 
-## 4. Quick Start for Execution
+## 4. Key Assessment Deliverables
 
-1. **Complete Environment Setup:** Follow [Documentation/Environment-Setup.md](./Documentation/Environment-Setup.md) to sign in to CodeZero, connect an AI provider (such as free OpenRouter), and clone/open a public GitHub repository.
-2. **Execute Test Cases:** Open [Test-Cases/Code0-Test-Cases.xlsx](./Test-Cases/Code0-Test-Cases.xlsx), run `TC-01` through `TC-35`, fill in **Actual Result**, update **Status** (`Pass`, `Fail`, `Blocked`, `Not Executed`), and check the auto-updating **Scenario Coverage Matrix** sheet.
-3. **Capture Evidence:** Save real screenshots in the matching subfolder under [Evidence/](./Evidence/README.md) using the filenames listed in the **Evidence Reference** column.
-4. **Log Findings:** Record only verified bugs in [Bug-Reports/Confirmed-Defects.md](./Bug-Reports/Confirmed-Defects.md) (or [Usability-Improvements.md](./Bug-Reports/Usability-Improvements.md) / [Feature-Requests.md](./Bug-Reports/Feature-Requests.md)).
-5. **Complete Reflection & Final Report:** Fill in actual responses and observations in [Documentation/Code0-Usage-Reflection.md](./Documentation/Code0-Usage-Reflection.md), then update [Test-Summary/Code0-QA-Test-Summary-Report.md](./Test-Summary/Code0-QA-Test-Summary-Report.md).
+1. **Setup & Methodology:** [Environment-Setup.md](./Documentation/Environment-Setup.md) and [Testing-Approach.md](./Documentation/Testing-Approach.md)
+2. **Test Cases & Coverage Matrix:** [Code0-Test-Cases.xlsx](./Test-Cases/Code0-Test-Cases.xlsx) (`35` cases: `30 Pass`, `3 Fail`, `2 Blocked`, `0 Not Executed`) and [Scenario-Coverage-Matrix.md](./Test-Cases/Scenario-Coverage-Matrix.md)
+3. **Individual Bug Reports:** [BUG-001](./Bug-Reports/BUG-001-Incorrect-Source-Code-Line-References.md) (`TC-23`), [BUG-002](./Bug-Reports/BUG-002-Markdown-Table-Horizontal-Overflow.md) (`TC-30`), and [BUG-003](./Bug-Reports/BUG-003-Model-Switch-Runaway-Tool-Loop.md) (`TC-22`), plus [Confirmed-Defects.md](./Bug-Reports/Confirmed-Defects.md) and [Usability-Improvements.md](./Bug-Reports/Usability-Improvements.md)
+4. **Evidence & Reflection:** `47` screenshots organized under [Evidence/](./Evidence/README.md) and 5 verified reflections in [Code0-Usage-Reflection.md](./Documentation/Code0-Usage-Reflection.md)
+5. **Final QA Report:** [Final-QA-Report.md](./Documentation/Final-QA-Report.md) and [Code0-QA-Test-Summary-Report.md](./Test-Summary/Code0-QA-Test-Summary-Report.md)

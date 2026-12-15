@@ -1,7 +1,7 @@
 # Code0 VS Code Extension — Final QA Test Summary Report
 
 **Assessment Role:** Software Test Engineer Intern — Frigga Cloud Labs  
-**Report Status:** **Finalized (`33 / 35` Executed — `94.3%` Coverage)**  
+**Report Status:** **Completed (`35 / 35` Executed — `100.0%` Coverage)**  
 **Last Updated:** `2026-12-15`  
 **Important Note:** Every metric, finding, defect, and observation below is strictly grounded in verified VS Code execution screenshots, source code cross-checks, and extension logs captured on `2026-12-15`.
 
@@ -12,12 +12,12 @@
 This practical QA assessment evaluated **Code0 (`CodeZero AI IDE`, `frigga.code0` v2.3.2)**, a Visual Studio Code extension developed by **Frigga Labs / Frigga Cloud Labs**, using the public GitHub repository `https://github.com/expressjs/express` (`43fca52d28a422c8be48fd489cbd4f2d6152bab6`) strictly as the testing environment.
 
 Out of **`35`** designed manual test cases spanning **`15`** QA categories:
-- **`33` Test Cases Executed (`94.3%` Coverage):**
-  - **`28` Passed** (`84.8%` of executed; `93.3%` of non-blocked runs)
-  - **`2` Failed** (`TC-23` Response Accuracy; `TC-30` Chat Table Usability)
-  - **`3` Blocked** (`TC-10`, `TC-22`, `TC-34` — blocked after hitting OpenRouter's free-tier daily quota of `50 of 50` requests)
-  - **`2` Not Executed** (`TC-24` scrolled section not captured prior to quota limit; `TC-29` non-Git window screenshot not captured)
-- **Key Takeaways:** Installation, Frigga sign-in/sign-out, OpenRouter integration, local repository indexing, Graph (`32 nodes · 33 edges`), Git Tree (`25 branches`, search, commit diffs, inline blame), multi-turn follow-up resolution, cross-session consistency, and VS Code restart persistence all worked reliably. QA verification uncovered **`1` Confirmed Defect (`BUG-001`)** (inaccurate line-number/branch claims in `res.format` and `etag` import) and **`2` Usability Improvements (`UI-001`, `UI-002`)**.
+- **`35` Test Cases Executed (`100.0%` Coverage):**
+  - **`30` Passed** (`85.7%` of executed; `90.9%` of non-blocked runs)
+  - **`3` Failed** (`TC-22` Model-Switch Runaway Loop; `TC-23` Response Accuracy; `TC-30` Chat Table Usability)
+  - **`2` Blocked** (`TC-10`, `TC-34` — blocked after hitting OpenRouter's free-tier daily quota of `50 of 50` requests)
+  - **`0` Not Executed** (`TC-29` non-Git workspace handling completed cleanly in `plain-test`)
+- **Key Takeaways:** Installation, Frigga sign-in/sign-out, OpenRouter integration, local repository indexing, Graph (`32 nodes · 33 edges`), Git Tree (`25 branches`, search, commit diffs, inline blame), multi-turn follow-up resolution, cross-session consistency, anti-hallucination verification (`TC-24`), and VS Code restart persistence all worked reliably. QA verification uncovered **`2` Functional Defects (`BUG-001`, `BUG-003`)** (inaccurate line-number/branch claims in `res.format` and `etag` import, and a runaway `125`-tool / `12.2M`-token loop after switching to `ScaleDown: Toolcall - free`) plus **`2` Usability Improvements (`UI-001` / `BUG-002`, `UI-002`)**.
 
 ---
 
@@ -79,45 +79,47 @@ Full details: [Environment-Setup.md](../Documentation/Environment-Setup.md).
 | Metric | Verified Value |
 | :--- | :---: |
 | **Total Test Cases Prepared** | `35` |
-| **Executed Test Cases (`Pass + Fail + Blocked`)** | `33` |
-| **Passed** | `28` |
-| **Failed** | `2` (`TC-23`, `TC-30`) |
-| **Blocked** | `3` (`TC-10`, `TC-22`, `TC-34`) |
-| **Not Executed** | `2` (`TC-24`, `TC-29`) |
-| **Overall Execution Coverage** | `94.3%` |
-| **Pass Rate (of Executed `28 / 33`)** | `84.8%` |
-| **Pass Rate (Excluding External Quota Blocks `28 / 30`)** | `93.3%` |
+| **Executed Test Cases (`Pass + Fail + Blocked`)** | `35` |
+| **Passed** | `30` |
+| **Failed** | `3` (`TC-22`, `TC-23`, `TC-30`) |
+| **Blocked** | `2` (`TC-10`, `TC-34`) |
+| **Not Executed** | `0` |
+| **Overall Execution Coverage** | `100.0%` |
+| **Pass Rate (of Executed `30 / 35`)** | `85.7%` |
+| **Pass Rate (Excluding External Quota Blocks `30 / 33`)** | `90.9%` |
 
 ---
 
 ## 7. Test Results
 
-| Testing Category | Total | Executed | Passed | Failed | Blocked | Coverage % |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Installation and Configuration | 3 | 3 | 3 | 0 | 0 | 100.0% |
-| Onboarding and Authentication | 3 | 3 | 3 | 0 | 0 | 100.0% |
-| Repository Understanding | 2 | 2 | 2 | 0 | 0 | 100.0% |
-| File Investigation | 2 | 2 | 1 | 0 | 1 | 100.0% |
-| Function Investigation | 3 | 3 | 3 | 0 | 0 | 100.0% |
-| Cross-file Investigation | 2 | 2 | 2 | 0 | 0 | 100.0% |
-| Module Relationships | 3 | 3 | 3 | 0 | 0 | 100.0% |
-| Dependency Investigation | 2 | 2 | 2 | 0 | 0 | 100.0% |
-| Follow-up Questions | 2 | 2 | 1 | 0 | 1 | 100.0% |
-| Response Accuracy | 2 | 1 | 0 | 1 | 0 | 50.0% |
-| Response Consistency | 2 | 2 | 2 | 0 | 0 | 100.0% |
-| Error Handling | 3 | 2 | 2 | 0 | 0 | 66.7% |
-| Usability | 2 | 2 | 1 | 1 | 0 | 100.0% |
-| Reliability | 2 | 2 | 2 | 0 | 0 | 100.0% |
-| Regression Testing | 2 | 2 | 1 | 0 | 1 | 100.0% |
-| **TOTAL** | **35** | **33** | **28** | **2** | **3** | **94.3%** |
+| Testing Category | Total | Executed | Passed | Failed | Blocked | Not Executed | Coverage % |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Installation and Configuration | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% |
+| Onboarding and Authentication | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% |
+| Repository Understanding | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% |
+| File Investigation | 2 | 2 | 1 | 0 | 1 | 0 | 100.0% |
+| Function Investigation | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% |
+| Cross-file Investigation | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% |
+| Module Relationships | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% |
+| Dependency Investigation | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% |
+| Follow-up Questions | 2 | 2 | 1 | 1 | 0 | 0 | 100.0% |
+| Response Accuracy | 2 | 2 | 1 | 1 | 0 | 0 | 100.0% |
+| Response Consistency | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% |
+| Error Handling | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% |
+| Usability | 2 | 2 | 1 | 1 | 0 | 0 | 100.0% |
+| Reliability | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% |
+| Regression Testing | 2 | 2 | 1 | 0 | 1 | 0 | 100.0% |
+| **TOTAL** | **35** | **35** | **30** | **3** | **2** | **0** | **100.0%** |
 
 ---
 
 ## 8. Confirmed Defects
 
-- **`BUG-001` (High / P2 — Failed `TC-23`):** Inaccurate line-number and control-flow citations in CodeZero Chat responses (see [Confirmed-Defects.md](../Bug-Reports/Confirmed-Defects.md)).
+- **`BUG-001` (High / P2 — Failed `TC-23`):** Inaccurate line-number and control-flow citations in CodeZero Chat responses (see [Confirmed-Defects.md](../Bug-Reports/Confirmed-Defects.md) and [BUG-001-Incorrect-Source-Code-Line-References.md](../Bug-Reports/BUG-001-Incorrect-Source-Code-Line-References.md)).
   - In `lib/response.js` (`res.format`), CodeZero claimed line `587` calls `req.accepts()` again (line `587` is `if (key) {`) and claimed lines `588–597` send `406` via `res.set('Content-Type', ...)` (actually `next(createError(406, ...))` on lines `593–595`, omitting `obj.default` on line `590` and `.filter` on line `579`).
   - In `lib/utils.js`, CodeZero cited `line 40` as where `etag` is imported (`require('etag')` is on `line 17`; `line 40` is `exports.etag`).
+- **`BUG-003` (High / P1 — Failed `TC-22`):** Runaway agent tool-call loop after switching `Model` mid-thread from `Auto (free)` to `ScaleDown: Toolcall - free` (see [BUG-003-Model-Switch-Runaway-Tool-Loop.md](../Bug-Reports/BUG-003-Model-Switch-Runaway-Tool-Loop.md)).
+  - Retained thread context (`12,509 earlier entries`), then executed **`125` note/memory tool calls** (`13m 7s`, **`12.2M tokens`** — exceeding `code0.agent.helperTokenBudget` `2,000,000`), drove OpenRouter requests to `182 of 50`, and ended without returning an answer.
 
 ---
 
@@ -140,14 +142,14 @@ All five reflection sections in [Code0-Usage-Reflection.md](../Documentation/Cod
 
 ## 11. Limitations
 
-1. **OpenRouter Free-Tier Daily Quota (`50/50`):** CodeZero agent turns execute multiple tool calls per prompt, exhausting the 50-request free daily allowance after sustained testing and blocking `TC-10`, `TC-22`, and the post-reindex Chat portion of `TC-34`.
-2. **Remaining Unexecuted Cases (`2 / 35`):** `TC-24` (anti-hallucination output scrolled out of capture prior to quota exhaustion) and `TC-29` (non-Git folder window verification not captured before session close) remain `Not Executed`.
+1. **OpenRouter Free-Tier Daily Quota (`50/50`):** CodeZero agent turns execute multiple tool calls per prompt, exhausting the 50-request free daily allowance after sustained testing and blocking `TC-10` and the post-reindex Chat portion of `TC-34` (while `TC-22` executed on model switch and reproduced `BUG-003`).
+2. **Not Executed Cases (`0 / 35`):** Every planned test case has now been executed; `TC-29` passed after verifying `Restricted Mode` safety and non-Git workspace fallback (`express` context + clean `Output -> CodeZero` logs) inside `plain-test`.
 3. **External CLI Agents Absent:** None of `claude`, `codex`, `copilot`, or `cursor-agent` are installed on this Windows 11 machine (`10.0.26300`), so CLI-backed agent workflows were not tested.
 
 ---
 
 ## 12. Conclusion
 
-Across `33` executed test cases (`94.3%` coverage) on **Code0 (`frigga.code0 v2.3.2`)** against `expressjs/express`, **28 test cases passed**—demonstrating strong codebase comprehension (`normalizeType` edge cases, `index.js` → `createApplication` → `app.init` traces, `router` removal blast radius), clean visual tooling (`Graph`, `Git Tree`, Inline Blame, `Session Usage`), solid multi-turn/cross-session consistency, and reliable state persistence across VS Code restarts.
+Across `35` executed test cases (`100.0%` coverage) on **Code0 (`frigga.code0 v2.3.2`)** against `expressjs/express` and a non-Git workspace, **30 test cases passed**—demonstrating strong codebase comprehension (`normalizeType` edge cases, `index.js` → `createApplication` → `app.init` traces, `router` removal blast radius, and explicit anti-hallucination refusal on `nonExistentQuantumBillingSync99`), graceful non-Git fallback (`TC-29`), clean visual tooling (`Graph`, `Git Tree`, Inline Blame, `Session Usage`), solid multi-turn/cross-session consistency, and reliable state persistence across VS Code restarts.
 
-At the same time, QA verification identified **1 Confirmed Defect (`BUG-001` — inaccurate line/branch claims)** and **2 Usability Improvements (`UI-001` — Markdown table overflow hiding answers; `UI-002` — duplicate unqualified `index.js` labels)**, showing clear, high-value areas for product improvement before broader release.
+At the same time, QA verification identified **2 Functional Defects (`BUG-001` — inaccurate line/branch claims; `BUG-003` — runaway `125`-tool / `12.2M`-token loop after model switch)** and **2 Usability Improvements (`UI-001` / `BUG-002` — Markdown table overflow hiding answers; `UI-002` — duplicate unqualified `index.js` labels)**, showing clear, high-value areas for product improvement before broader release.

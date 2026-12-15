@@ -1,6 +1,11 @@
 # Confirmed Defects — Code0 (`frigga.code0`) QA Assessment
 
-> **Current Count:** `1` Confirmed Defect Recorded (`BUG-001`)  
+> **Current Count:** `2` Confirmed Defects (`BUG-001`, `BUG-003` — plus UI layout failure `BUG-002` / `UI-001` tracked in individual report)  
+> **Individual Bug Reports:**
+> - [BUG-001-Incorrect-Source-Code-Line-References.md](./BUG-001-Incorrect-Source-Code-Line-References.md) (`TC-23` — High / P2)
+> - [BUG-002-Markdown-Table-Horizontal-Overflow.md](./BUG-002-Markdown-Table-Horizontal-Overflow.md) (`TC-30` — Medium / P2)
+> - [BUG-003-Model-Switch-Runaway-Tool-Loop.md](./BUG-003-Model-Switch-Runaway-Tool-Loop.md) (`TC-22` — High / P1)
+
 > **Policy:** Only defects directly reproduced in Code0 (`frigga.code0 v2.3.2`), independently verified against source code, and backed by screenshot evidence in `Evidence/Bug-Reproduction-Screenshots/` are logged below.
 
 ---
@@ -10,6 +15,7 @@
 | Bug ID | Bug Title | Severity | Priority | Reproducibility | Related TC | Status | Evidence |
 | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :--- |
 | `BUG-001` | Inaccurate Line-Number & Control-Flow Citations in CodeZero Chat Responses | High | P2 | Observed across 2 queries (`res.format`, `etag`) | `TC-23`, `TC-19`, `TC-26` | Open | [BUG-001_Inaccurate_Line_Citation_res_format.png](../Evidence/Bug-Reproduction-Screenshots/BUG-001_Inaccurate_Line_Citation_res_format.png) |
+| `BUG-003` | Runaway Agent Tool-Call Loop After Switching Model (`125` Tools / `12.2M` Tokens) | High | P1 | Observed on `ScaleDown: Toolcall - free` switch | `TC-22` | Open | [BUG-003_Model_Switch_Tool_Call_Loop.png](../Evidence/Bug-Reproduction-Screenshots/BUG-003_Model_Switch_Tool_Call_Loop.png) |
 
 ---
 

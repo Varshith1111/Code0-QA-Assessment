@@ -127,25 +127,29 @@
 
 ## Section 5: Follow-up Questions and Response Consistency
 
-- **Execution Status:** `Executed (Verified)` (`TC-21`, `TC-25`, `TC-26`)
+- **Execution Status:** `Executed (Verified)` (`TC-21`, `TC-22`, `TC-25`, `TC-26`)
 
 ### 5.1 What Questions I Asked Code0
 - **Follow-up (`TC-21`):** `"Which files call the second module you just mentioned, what breaks if invalid input is passed, and summarize your previous answer in 2 bullet points."`
+- **Mid-Thread Model Switch (`TC-22`):** Switched `Model` from `Auto (free)` to `ScaleDown: Toolcall - free` inside the existing `Explain Express framework purpose` thread (`12,509 earlier entries`) and submitted a follow-up prompt.
 - **Fresh Session Consistency (`TC-25`):** Ran `"List the core modules in lib/ and explain how index.js starts an Express application."` in two separate `+` New Chat sessions (`List core modules and Express init` and `Core lib modules and Express startup`).
 - **Rephrased Consistency (`TC-26`):** `"How does res.format negotiate Content-Type in Express and which helpers from lib/utils.js does it call?"` (compared against `TC-15`).
 
 ### 5.2 What Code0 Was Expected to Return
-- Follow-up resolves the implicit target (`etag`) without repeating filenames; fresh sessions and rephrased queries agree on core files, symbols, and call flow.
+- Follow-up resolves the implicit target (`etag`) without repeating filenames; mid-thread model switching preserves history and returns a grounded answer within agent loop/token limits; fresh sessions and rephrased queries agree on core files, symbols, and call flow.
 
 ### 5.3 What Code0 Actually Returned
 - **`TC-21` (`16s · 54k tokens`):** Resolved `"the second module you just mentioned"` as `etag`, cited `lib/utils.js` (`lines 40 & 51`, `compileETag` `lines 130–152`) and `lib/application.js` (`line 95`), explained that invalid `app.set('etag', ...)` input throws `TypeError`, and summarized the prior turn in 2 accurate bullets.
+- **`TC-22` (`13m 7s · 12.2M tokens · 125 tools`):** Preserved the `12,509 earlier entries` thread history after switching to `ScaleDown: Toolcall - free`, then entered an unguarded loop invoking internal note/memory tools (`Made a note for later`, `Reviewed past notes`, `Recalled notes on user prefers concise single-sentence summaries`), driving OpenRouter usage to `182 of 50` and returning no answer (`BUG-003`).
 - **`TC-25` (`24s / 72k / 10 tools` vs `41s / 50k / 8 tools`):** Both separate fresh sessions consistently described `index.js` → `createApplication()` → `EventEmitter.prototype` + `lib/application.js` mixin → `app.request`/`app.response` → `app.init()` → lazy `Router` getter → `app.handle()` → `this.router.handle` + `finalhandler`.
 - **`TC-26` (`5m 51s · 120k tokens · 4 tools`):** Consistently cited `normalizeType` (`line 27` → `line 588`) and `normalizeTypes` (`line 28` → `line 594`) matching `TC-15`.
 
 ### 5.4 How I Independently Verified the Response
 - [x] Checked `lib/utils.js` (`lines 130–152`), `lib/application.js` (`line 95`), and `lib/response.js` (`lines 574–599`).
 - [x] Compared both `TC-25` chat sessions and `TC-15` vs `TC-26` side by side.
+- [x] Verified `TC-22` VS Code screenshot telemetry (`13m 7s · 12.2M tokens · 125 tools`, `182 of 50`, `Session Usage: 768k`) and checked default `code0.agent.helperTokenBudget` (`2,000,000`) in extension `package.json`.
 
 ### 5.5 My Observations
 - Multi-turn context retention (`TC-21`) and architectural consistency (`TC-25`) were strong.
 - **Confirmed Accuracy Defect (`BUG-001`):** In `TC-26`, independent reading of `lib/response.js` caught fabricated branch details: CodeZero claimed `line 587` calls `req.accepts()` again (actually `if (key) {`) and that `lines 588–597` send 406 with `res.set('Content-Type', ...)` (actually `next(createError(406, ...))` on lines `593–595`, omitting `obj.default` on line `590` and `.filter` on line `579`). This underscores why QA engineers must always verify AI citations directly against source files.
+- **Confirmed Agent Control Defect (`BUG-003`):** Switching to `ScaleDown: Toolcall - free` mid-thread preserved prior thread entries cleanly, but missing tool-loop/token safeguards allowed `125` repetitive diary tool calls (`12.2M` tokens over `13m 7s`) to exceed default token budgets and burn OpenRouter daily quota (`182 of 50`) without returning an answer.
