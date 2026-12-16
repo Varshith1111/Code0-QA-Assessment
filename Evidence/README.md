@@ -27,9 +27,23 @@ Save every screenshot in `.png` format using the exact name referenced in [Test-
 
 ---
 
-## 3. Security Checklist Before Saving Any Screenshot
+## 3. Security & Privacy Verification (`2026-12-16`)
 
-Before saving a screenshot inside `Evidence/`, always verify:
-- [ ] **No API keys** (e.g., OpenRouter `sk-or-...` keys) are visible anywhere on screen.
-- [ ] **No passwords, email OTPs, or authentication tokens** are visible in browser or terminal tabs.
-- [ ] **No personal/private workspace files** unrelated to the public GitHub test repository are exposed.
+Every screenshot inside `Evidence/` was audited against the following privacy rules:
+- [x] **No API keys** (e.g., OpenRouter `sk-or-...` keys) are visible anywhere on screen.
+- [x] **No passwords, email OTPs, or authentication tokens** are visible in browser or terminal tabs.
+- [x] **No personal/private emails or local Windows usernames/paths** remain exposed (`TC-03_Add_Repo_Dialog.png`, `TC-04_Frigga_SignIn.png`, `TC-06_SignedOut_State.png`, `TC-27_Invalid_Provider_Error.png`, and `TC-32_Reload_Persistence.png` were surgically masked to hide local Windows user strings while preserving every UI control and test outcome).
+
+---
+
+## 4. Shared-Screen / Duplicate Capture Transparency Note
+
+Across `47` screenshot files, `33` represent distinct visual captures and `10` image groups share identical pixels without duplicating fabricated evidence:
+- **4 Bug Cross-Reference Mirrors:** `BUG-001` (`TC-23`/`TC-26`), `BUG-003` (`TC-22`), `UI-001` (`TC-09`/`TC-30`), and `UI-002` (`TC-12`) mirror the exact failing test-case captures inside `Bug-Reproduction-Screenshots/`.
+- **6 Shared Multi-Assertion / Combined-Prompt Captures:**
+  - `TC-02` & `TC-03` (`TC-02_ActivityBar_Views.png` / `TC-03_Repo_Indexing.png`): Same VS Code screen shows Activity Bar views (`Files`, `Settings`, `Session Usage`) and active `express: Up to date at 43fca52` indexing status.
+  - `TC-11` & `TC-13`: Combined function query displays `normalizeType` examples (`TC-11`) and all 6 edge cases (`TC-13`) together.
+  - `TC-14` & `TC-15`: Combined cross-file query displays the `index.js -> createApplication -> app.init()` call chain (`TC-14`) and `normalizeType` caller table (`TC-15`) together.
+  - `TC-16` & `TC-17`: `CodeZero: Graph` view displays `32 nodes · 33 edges` (`TC-16`) alongside the `(root) 27 in / 1 out` blast-radius inspector (`TC-17`).
+  - `TC-18`, `TC-19` & `TC-21` *(Limitation noted)*: `TC-18_Module_Coupling.png` and `TC-19_Dependency_Manifest.png` share the follow-up `TC-21` summary turn (which summarizes both `express.js <-> application.js` coupling and `router ^2.2.0` / `etag ^1.8.1` breakage, while `TC-20_Dependency_Impact.png` shows the detailed dependency impact table); separate scrolled-up screenshots of those prior sub-answers were not saved at capture time.
+  - `TC-20` & `TC-33` *(Limitation noted)*: `TC-33_Sequential_Stability.png` shares the `TC-20` session view showing expanded `Session Usage` (`653k` across `7d/30d/90d`), corroborated by sequential usage growth across `TC-24` (`710k`), `TC-22` (`768k`), and `TC-10` (`325k` / `13.3M` total).
