@@ -99,12 +99,10 @@ Code0 supports two ways to chat:
 
 ---
 
-## 5. Pre-Execution Setup Observations (Updated `2026-12-15`)
+## 5. Setup & Configuration Verification (Updated `2026-12-15`)
 
-1. Extension `frigga.code0@2.3.2` is installed cleanly and enabled in VS Code `1.139.1`.
-2. `%USERPROFILE%\.code0` directory exists (`agents/`, `plans/`, `scratch/`, `agents.json`).
-3. **Frigga Authentication Completed:** Latest log (`%APPDATA%\Code\logs\20261215T134507\window1\exthost\output_logging_20261215T134509\2-CodeZero.log`) confirmed `auth: authenticated` and `identity: signed in; organisation tier free`.
-4. **Public Test Repository Cloned & Opened:** `https://github.com/expressjs/express` (`43fca52d28a422c8be48fd489cbd4f2d6152bab6`) was cloned to `%USERPROFILE%\repos\express` and opened in VS Code.
-5. **Remaining Manual Steps for Full Working Condition:**
-   - Add and index `express` in CodeZero (**Files → +** or `Code Zero: Add a Repository to Your Team's Graph`).
-   - Connect **OpenRouter** (`CodeZero: Connect OpenRouter` or `CodeZero: Paste an OpenRouter Key`), since no local CLI coding agents (`claude`, `codex`, `copilot`, `cursor-agent`) are installed (`probe FAILED: Native CLI binary for win32-x64 not found`).
+1. Extension `frigga.code0@2.3.2` installed cleanly and enabled in VS Code `1.139.1`.
+2. `%USERPROFILE%\.code0` directory initialized (`agents/`, `plans/`, `scratch/`, `agents.json`).
+3. **Frigga Authentication Verified:** Latest log (`%APPDATA%\Code\logs\20261215T134507\window1\exthost\output_logging_20261215T134509\2-CodeZero.log`) confirmed `auth: authenticated` and `identity: signed in; organisation tier free`.
+4. **Public Test Repository Cloned & Indexed:** `https://github.com/expressjs/express` (`43fca52d28a422c8be48fd489cbd4f2d6152bab6`) was cloned to `%USERPROFILE%\repos\express`, opened in VS Code, and indexed cleanly (`express: Up to date at 43fca52`).
+5. **AI Chat Provider Verified:** Connected **OpenRouter (`Auto (free)`)**, while no local CLI coding agents (`claude`, `codex`, `copilot`, `cursor-agent`) were present on `PATH` (`probe FAILED: Native CLI binary for win32-x64 not found`). Sustained Day 1 testing exhausted OpenRouter's `50 of 50` daily free-model quota, and remaining cases (`TC-10`, `TC-34`) completed cleanly after the `00:00 UTC` quota reset.

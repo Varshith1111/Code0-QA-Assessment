@@ -4,6 +4,7 @@
 | :--- | :--- |
 | **Bug ID** | `BUG-003` |
 | **Bug Title** | Runaway Agent Tool-Call Loop After Switching Model (`125` Tool Calls / `12.2M` Tokens / `13m 7s`) |
+| **Classification** | `Confirmed Functional Defect` |
 | **Related Test Case** | `TC-22` (Mid-Conversation Provider / Model Switching) |
 | **Severity** | `High` |
 | **Priority** | `P1` |
@@ -57,7 +58,7 @@ The agent repeatedly invoked internal note/memory tools without making forward p
 
 ---
 
-## Screenshot Evidence
+## Evidence
 
 - Runaway tool-call loop (`13m 7s · 12.2M tokens · 125 tools`): [BUG-003_Model_Switch_Tool_Call_Loop.png](../Evidence/Bug-Reproduction-Screenshots/BUG-003_Model_Switch_Tool_Call_Loop.png)
 - Related TC screenshot: [TC-22_Model_Switch_Tool_Loop.png](../Evidence/Functional-Testing-Screenshots/TC-22_Model_Switch_Tool_Loop.png)

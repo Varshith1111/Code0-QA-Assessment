@@ -4,6 +4,7 @@
 | :--- | :--- |
 | **Bug ID** | `BUG-001` |
 | **Bug Title** | Incorrect Source Code Line References and Code Explanation |
+| **Classification** | `Confirmed Functional Defect` |
 | **Related Test Case** | `TC-23` (Response Accuracy — also observed in `TC-19` and `TC-26`) |
 | **Severity** | `High` |
 | **Priority** | `P2` |
@@ -71,7 +72,7 @@ Every cited line number and control-flow statement returned by CodeZero should m
 
 ---
 
-## Screenshot Evidence
+## Evidence
 
 - `res.format` inaccurate line & branch citation: [BUG-001_Inaccurate_Line_Citation_res_format.png](../Evidence/Bug-Reproduction-Screenshots/BUG-001_Inaccurate_Line_Citation_res_format.png)
 - `TC-23` test evidence: [TC-23_Citation_Accuracy.png](../Evidence/Functional-Testing-Screenshots/TC-23_Citation_Accuracy.png)

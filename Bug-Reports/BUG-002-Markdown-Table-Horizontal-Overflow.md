@@ -1,9 +1,10 @@
-# BUG-002: Markdown Table Horizontal Overflow in Code0 Chat UI
+# BUG-002 / UI-001: Markdown Table Horizontal Overflow in Code0 Chat UI
 
 | Field | Details |
 | :--- | :--- |
-| **Bug ID** | `BUG-002` *(Cross-referenced as `UI-001` in Usability Improvements)* |
+| **Bug ID** | `BUG-002 / UI-001` |
 | **Bug Title** | Markdown Table Horizontal Overflow in Code0 Chat UI |
+| **Classification** | `Usability Issue (UI Layout — not a core functional logic defect)` |
 | **Related Test Case** | `TC-30` (Usability — also impacted `TC-08`, `TC-09`, and `TC-20`) |
 | **Severity** | `Medium` |
 | **Priority** | `P2` |
@@ -14,7 +15,7 @@
 
 ## Description
 
-When CodeZero Chat formats an explanation as a Markdown table and cells in the first column contain long descriptive text or inline code snippets, the table does not wrap cell contents or constrain column widths. Instead, Column 1 stretches beyond the full viewport width of the chat panel, pushing the entire second column (which holds the actual answers/details) off-screen behind a horizontal scrollbar.
+When CodeZero Chat formats an explanation as a Markdown table and cells in the first column contain long descriptive text or inline code snippets, the table does not wrap cell contents or constrain column widths. Instead, Column 1 stretches beyond the full viewport width of the chat panel, pushing the entire second column (which holds the actual answers/details) off-screen behind a horizontal scrollbar. Because CodeZero still retrieves accurate semantic content (accessible by scrolling horizontally), this `TC-30` failure is classified strictly as a **Usability Issue (`UI-001`)** rather than a confirmed functional logic defect.
 
 ---
 
@@ -58,7 +59,7 @@ Long text in Column 1 (such as `Key exports (what you can access after const exp
 
 ---
 
-## Screenshot Evidence
+## Evidence
 
 - Primary reproduction (`TC-09` / `TC-30` table hiding Column 2): [UI-001_Table_Column_Overflow.png](../Evidence/Bug-Reproduction-Screenshots/UI-001_Table_Column_Overflow.png)
 - Related test evidence: [TC-30_UI_Readability_Usability.png](../Evidence/Functional-Testing-Screenshots/TC-30_UI_Readability_Usability.png)

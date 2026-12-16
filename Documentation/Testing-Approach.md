@@ -27,6 +27,6 @@ This QA effort strictly evaluates **the Code0 VS Code extension itself**, not th
 
 ## 3. Defect Classification & Evidence Policy
 
-- **Confirmed Defects (`BUG-XXX`):** Broken behavior or factually incorrect source/line citations reproduced and proven against actual code.
-- **Usability Improvements (`UI-XXX`):** UX/rendering friction observed directly in screenshots (such as narrow-pane table overflow or unqualified duplicate labels).
-- **Execution Completeness & Integrity:** All `35 / 35` planned test cases were executed (`100.0%`). Cases prevented by OpenRouter's `50/50` daily free-tier limit were honestly recorded as **`Blocked`** (`TC-10`, `TC-34`), confirmed failures were logged with screenshot evidence (`TC-22`, `TC-23`, `TC-30`), and non-Git folder handling (`TC-29`) passed cleanly in `plain-test`. Zero results were fabricated.
+- **Confirmed Functional Defects (`BUG-001`, `BUG-003`):** Broken runtime behavior (such as runaway tool-call loops) or factually incorrect source/line citations reproduced and proven against actual code.
+- **Usability Issues & Improvements (`BUG-002 / UI-001`, `UI-002`):** UI rendering or layout friction observed directly in screenshots (such as Markdown table horizontal overflow in `TC-30` or unqualified duplicate `index.js` labels in `TC-12`), classified strictly as usability issues rather than functional defects.
+- **Execution Completeness & Integrity:** All `35 / 35` planned test cases achieved verified Pass/Fail outcomes (`100.00%` execution coverage: `32` Pass, `3` Fail, `0` Blocked, `0` Not Executed). After OpenRouter's daily free-tier limit reset at `00:00 UTC`, both Day 1 blocked cases (`TC-10` working-tree diff detection and `TC-34` post-reindex regression) and non-Git folder handling (`TC-29` in `plain-test`) passed cleanly. Zero results were fabricated.
